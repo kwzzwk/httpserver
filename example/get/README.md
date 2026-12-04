@@ -1,0 +1,1 @@
+# To test this run this in cmd "curl -i -X GET http://localhost:8080/get/users"
