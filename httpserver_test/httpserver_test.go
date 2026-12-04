@@ -14,7 +14,7 @@ type UserTest struct {
 	Age  int    `json:"age"`
 }
 
-func TestGet(t *testing.T) {
+func TestGetAndPost(t *testing.T) {
 
 	var user UserTest
 
