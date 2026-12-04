@@ -1,1 +1,6 @@
-# To test this run this in cmd "curl -i -X POST "http://localhost:8080/post/user" -H "Content-Type: application/json" -d "{\"id\":1,\"name\":\"Bob\"}"" 
+To test this run this command
+
+```cmd
+  curl -i -X POST "http://localhost:8080/post/user" -H "Content-Type: application/json" -d "{\"id\":1,\"name\":\"Bob\"}"
+```
+
