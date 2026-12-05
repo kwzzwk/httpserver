@@ -9,14 +9,14 @@ import (
 	httpserver "github.com/kwzzwk/httpserver"
 )
 
-type UserTest struct {
+type PostUser struct {
 	Name string `json:"name"`
 	Age  int    `json:"age"`
 }
 
-func TestGetAndPost(t *testing.T) {
+func TestPost(t *testing.T) {
 
-	var user UserTest
+	var user PostUser
 
 	app := httpserver.New()
 
@@ -40,20 +40,4 @@ func TestGetAndPost(t *testing.T) {
 	if res.Code != http.StatusCreated {
 		t.Errorf("expected status 201 got %d", res.Code)
 	}
-
-	app.Get("/users", func(ctx *httpserver.Context) {
-		ctx.WriteJSON(http.StatusOK, user)
-	})
-
-	req = httptest.NewRequest(http.MethodGet, "/users", nil)
-	res = httptest.NewRecorder()
-
-	app.ServeHTTP(res, req)
-
-	if res.Code != http.StatusOK {
-		t.Errorf("expected status 200 got %d", res.Code)
-	}
-
-	t.Logf("response: %s", res.Body.String())
-
 }
