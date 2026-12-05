@@ -3,6 +3,7 @@ package httpserver
 import (
 	"log"
 	"net/http"
+	"time"
 )
 
 type middlewareFunc func(HandleFunc) HandleFunc
@@ -14,7 +15,14 @@ func (e *Engine) Use(m middlewareFunc) {
 func Logger() middlewareFunc {
 	return func(next HandleFunc) HandleFunc {
 		return func(ctx *Context) {
-			log.Println(ctx.Request.Method, ctx.Request.URL.Path)
+			start := time.Now()
+			defer func() {
+				log.Printf("%s %s took: %s",
+					ctx.Request.Method,
+					ctx.Request.URL.Path,
+					time.Since(start),
+				)
+			}()
 			next(ctx)
 		}
 	}
