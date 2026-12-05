@@ -2,7 +2,6 @@ package main
 
 import (
 	"log"
-	"net/http"
 	"strconv"
 
 	"github.com/kwzzwk/httpserver"
@@ -28,20 +27,20 @@ func main() {
 	app.Get("/get/users/{id}", func(ctx *httpserver.Context) {
 		id, err := strconv.Atoi(ctx.Request.PathValue("id"))
 		if err != nil {
-			ctx.String(http.StatusBadRequest, "user id must be a number")
+			ctx.String(httpserver.StatusBadRequest, "user id must be a number")
 			return
 		}
 
 		for _, user := range users {
 			if user.ID == id {
-				if err := ctx.WriteJSON(http.StatusOK, user); err != nil {
+				if err := ctx.WriteJSON(httpserver.StatusOK, user); err != nil {
 					log.Printf("writing user response: %v", err)
 				}
 				return
 			}
 		}
 
-		ctx.String(http.StatusNotFound, "user not found")
+		ctx.String(httpserver.StatusNotFound, "user not found")
 	})
 
 	// 127.0.0.1:8080 or :8080

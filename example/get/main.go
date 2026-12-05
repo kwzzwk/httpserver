@@ -2,7 +2,6 @@ package main
 
 import (
 	"log"
-	"net/http"
 
 	"github.com/kwzzwk/httpserver"
 )
@@ -25,7 +24,7 @@ func main() {
 	// app.Use(httpserver.Recover())
 
 	app.Get("/get/users", func(ctx *httpserver.Context) {
-		if err := ctx.WriteJSON(http.StatusOK, users); err != nil {
+		if err := ctx.WriteJSON(httpserver.StatusOK, users); err != nil {
 			log.Printf("Users: %v", err)
 		}
 	})

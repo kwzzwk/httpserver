@@ -31,7 +31,7 @@ func TestGet(t *testing.T) {
 	app.Get("/get/users/{id}", func(ctx *httpserver.Context) {
 		id, err := strconv.Atoi(ctx.Request.PathValue("id"))
 		if err != nil {
-			ctx.String(http.StatusBadRequest, "User id must be a number")
+			ctx.String(httpserver.StatusBadRequest, "User id must be a number")
 			return
 		}
 

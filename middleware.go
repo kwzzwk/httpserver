@@ -2,7 +2,6 @@ package httpserver
 
 import (
 	"log"
-	"net/http"
 	"time"
 )
 
@@ -34,7 +33,7 @@ func Recover() middlewareFunc {
 			defer func() {
 				if err := recover(); err != nil {
 					ctx.String(
-						http.StatusInternalServerError,
+						StatusInternalServerError,
 						"Internal Server Error",
 					)
 				}

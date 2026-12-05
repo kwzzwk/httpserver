@@ -22,8 +22,8 @@ func TestRecover(t *testing.T) {
 	res := httptest.NewRecorder()
 	app.ServeHTTP(res, req)
 
-	if res.Code != http.StatusInternalServerError {
-		t.Errorf("Status = %d, want %d", res.Code, http.StatusInternalServerError)
+	if res.Code != httpserver.StatusInternalServerError {
+		t.Errorf("Status = %d, want %d", res.Code, httpserver.StatusInternalServerError)
 	}
 
 	if got, want := res.Body.String(), "Internal Server Error"; got != want {

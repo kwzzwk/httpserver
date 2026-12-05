@@ -25,10 +25,10 @@ func TestPost(t *testing.T) {
 
 	app.Post("/post", func(ctx *httpserver.Context) {
 		if err := ctx.BindJSON(&user); err != nil {
-			ctx.String(http.StatusBadRequest, "invalid json")
+			ctx.String(httpserver.StatusBadRequest, "invalid json")
 			return
 		}
-		ctx.String(http.StatusCreated, "Hello "+user.Name)
+		ctx.String(httpserver.StatusCreated, "Hello "+user.Name)
 	})
 
 	req := httptest.NewRequest(http.MethodPost, "/post", strings.NewReader(`{"name":"Test user", "age":50}`))
@@ -37,7 +37,7 @@ func TestPost(t *testing.T) {
 
 	app.ServeHTTP(res, req)
 
-	if res.Code != http.StatusCreated {
+	if res.Code != httpserver.StatusCreated {
 		t.Errorf("expected status 201 got %d", res.Code)
 	}
 }
