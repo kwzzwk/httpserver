@@ -47,3 +47,7 @@ func (e *Engine) Put(path string, handler HandleFunc) {
 func (e *Engine) Delete(path string, handler HandleFunc) {
 	e.addRoute(http.MethodDelete, path, handler)
 }
+
+func (e *Engine) Options(path string, handler HandleFunc) {
+	e.addRoute(http.MethodOptions, path, handler)
+}
