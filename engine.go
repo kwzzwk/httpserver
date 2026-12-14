@@ -14,8 +14,7 @@ func (e *Engine) Run(addr string) error {
 }
 
 func New() *Engine {
-	engine := Engine{
+	return &Engine{
 		router: NewRouter(),
 	}
-	return &engine
 }

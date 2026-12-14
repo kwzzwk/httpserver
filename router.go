@@ -7,10 +7,9 @@ type Router struct {
 }
 
 func NewRouter() *Router {
-	router := Router{
+	return &Router{
 		mux: http.NewServeMux(),
 	}
-	return &router
 }
 
 func (e *Engine) addRoute(method string, path string, handler HandleFunc) {

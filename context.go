@@ -13,11 +13,10 @@ type Context struct {
 type HandleFunc func(*Context)
 
 func newContext(w http.ResponseWriter, r *http.Request) *Context {
-	ctx := Context{
+	return &Context{
 		Write:   w,
 		Request: r,
 	}
-	return &ctx
 }
 
 func (ctx *Context) String(status int, message string) {
