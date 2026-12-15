@@ -39,6 +39,7 @@ func (ctx *Context) BindJSON(target any) error {
 
 func (ctx *Context) WriteJSON(statusCode int, target any) error {
 	ctx.Write.Header().Set("Content-Type", "application/json")
+	ctx.Write.Header().Set("X-Content-Type-Options", "nosniff")
 	ctx.Write.WriteHeader(statusCode)
 	return json.NewEncoder(ctx.Write).Encode(target)
 }
