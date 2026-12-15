@@ -26,7 +26,7 @@ func TestRecover(t *testing.T) {
 		t.Errorf("Status = %d, want %d", res.Code, httpserver.StatusInternalServerError)
 	}
 
-	if got, want := res.Body.String(), "Internal Server Error"; got != want {
+	if got, want := res.Body.String(), "{\"error\":\"Internal Server Error\"}\n"; got != want {
 		t.Errorf("Body = %q, want %q", got, want)
 	}
 

@@ -31,7 +31,7 @@ func TestGet(t *testing.T) {
 	app.Get("/get/users/{id}", func(ctx *httpserver.Context) {
 		id, err := strconv.Atoi(ctx.Request.PathValue("id"))
 		if err != nil {
-			ctx.String(httpserver.StatusBadRequest, "User id must be a number")
+			ctx.Error(http.StatusBadRequest, "User id must be a number")
 			return
 		}
 
@@ -43,7 +43,7 @@ func TestGet(t *testing.T) {
 				return
 			}
 		}
-		ctx.String(http.StatusNotFound, "User not found")
+		ctx.Error(http.StatusNotFound, "User not found")
 	})
 
 	req := httptest.NewRequest(http.MethodGet, "/get/users/1", nil)

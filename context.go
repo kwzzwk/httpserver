@@ -5,13 +5,6 @@ import (
 	"net/http"
 )
 
-type Context struct {
-	Write   http.ResponseWriter
-	Request *http.Request
-}
-
-type HandleFunc func(*Context)
-
 func newContext(w http.ResponseWriter, r *http.Request) *Context {
 	return &Context{
 		Write:   w,
@@ -33,4 +26,10 @@ func (ctx *Context) WriteJSON(statusCode int, target any) error {
 	ctx.Write.Header().Set("Content-Type", "application/json")
 	ctx.Write.WriteHeader(statusCode)
 	return json.NewEncoder(ctx.Write).Encode(target)
+}
+
+func (ctx *Context) Error(statusCode int, message string) {
+	ctx.WriteJSON(statusCode, ErrorResponse{
+		Error: message,
+	})
 }

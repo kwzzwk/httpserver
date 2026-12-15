@@ -7,8 +7,6 @@ import (
 	"time"
 )
 
-type middlewareFunc func(HandleFunc) HandleFunc
-
 func (e *Engine) Use(m middlewareFunc) {
 	e.middleware = append(e.middleware, m)
 }
@@ -34,7 +32,7 @@ func Recover() middlewareFunc {
 		return func(ctx *Context) {
 			defer func() {
 				if err := recover(); err != nil {
-					ctx.String(
+					ctx.Error(
 						StatusInternalServerError,
 						"Internal Server Error",
 					)
@@ -43,13 +41,6 @@ func Recover() middlewareFunc {
 			next(ctx)
 		}
 	}
-}
-
-type CorsOptions struct {
-	AllowedOrigins   []string
-	AllowedMethods   []string
-	AllowedHeaders   []string
-	AllowCredentials bool
 }
 
 func Cors(options CorsOptions) middlewareFunc {

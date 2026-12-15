@@ -18,7 +18,7 @@ func main() {
 
 	app.Post("/post/user", func(ctx *httpserver.Context) {
 		if err := ctx.BindJSON(&user); err != nil {
-			ctx.String(httpserver.StatusBadRequest, "Invalid json")
+			ctx.Error(httpserver.StatusBadRequest, "Invalid json")
 			return
 		}
 		ctx.String(httpserver.StatusCreated, "Hello "+user.Name)
