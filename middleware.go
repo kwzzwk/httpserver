@@ -87,3 +87,21 @@ func Cors(options CorsOptions) middlewareFunc {
 		}
 	}
 }
+
+const (
+	KB = 1024
+	MB = 1024 * KB
+)
+
+func BodyLimit(max int64) middlewareFunc {
+	return func(next HandleFunc) HandleFunc {
+		return func(ctx *Context) {
+			ctx.Request.Body = http.MaxBytesReader(
+				ctx.Write,
+				ctx.Request.Body,
+				max,
+			)
+			next(ctx)
+		}
+	}
+}

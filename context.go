@@ -2,6 +2,7 @@ package httpserver
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 )
 
@@ -19,7 +20,21 @@ func (ctx *Context) String(status int, message string) {
 }
 
 func (ctx *Context) BindJSON(target any) error {
-	return json.NewDecoder(ctx.Request.Body).Decode(target)
+	err := json.NewDecoder(ctx.Request.Body).Decode(target)
+
+	if err != nil {
+		var maxErr *http.MaxBytesError
+
+		if errors.As(err, &maxErr) {
+			ctx.Error(StatusRequestEntityTooLarge, "Request body too large")
+			return err
+		}
+
+		ctx.Error(StatusBadRequest, "Invalid JSON")
+		return err
+	}
+
+	return nil
 }
 
 func (ctx *Context) WriteJSON(statusCode int, target any) error {
