@@ -57,3 +57,24 @@ func TestPreflight(t *testing.T) {
 		t.Errorf("preflight failed status=%d headers=%v", res.Code, res.Header())
 	}
 }
+
+func TestCorsRejectsUnknownOrigin(t *testing.T) {
+	app := httpserver.New()
+
+	app.Use(httpserver.Cors(httpserver.CorsOptions{
+		AllowedOrigins: []string{"http://localhost:3000"},
+	}))
+
+	app.Get("/test", func(ctx *httpserver.Context) {
+		ctx.String(http.StatusOK, "ok")
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/test", nil)
+	req.Header.Set("Origin", "http://random.origin")
+	res := httptest.NewRecorder()
+	app.ServeHTTP(res, req)
+
+	if got := res.Header().Get("Access-Control-Allow-Origin"); got != "" {
+		t.Errorf("unknown origin should not be allowed got %q", got)
+	}
+}

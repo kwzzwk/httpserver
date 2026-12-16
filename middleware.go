@@ -7,11 +7,12 @@ import (
 	"time"
 )
 
-func (e *Engine) Use(m middlewareFunc) {
+// use adds middleware to routes registered after this call
+func (e *Engine) Use(m MiddlewareFunc) {
 	e.middleware = append(e.middleware, m)
 }
 
-func Logger() middlewareFunc {
+func Logger() MiddlewareFunc {
 	return func(next HandleFunc) HandleFunc {
 		return func(ctx *Context) {
 			start := time.Now()
@@ -27,7 +28,7 @@ func Logger() middlewareFunc {
 	}
 }
 
-func Recover() middlewareFunc {
+func Recover() MiddlewareFunc {
 	return func(next HandleFunc) HandleFunc {
 		return func(ctx *Context) {
 			defer func() {
@@ -43,19 +44,21 @@ func Recover() middlewareFunc {
 	}
 }
 
-func Cors(options CorsOptions) middlewareFunc {
+func (options CorsOptions) allowsOrigin(origin string) bool {
+	for _, allowedOrigin := range options.AllowedOrigins {
+		if allowedOrigin == origin {
+			return true
+		}
+	}
+	return false
+}
+
+func Cors(options CorsOptions) MiddlewareFunc {
 	return func(next HandleFunc) HandleFunc {
 		return func(ctx *Context) {
 
 			origin := ctx.Request.Header.Get("Origin")
-			allowed := false
-
-			for _, allowedOrigin := range options.AllowedOrigins {
-				if allowedOrigin == origin {
-					allowed = true
-					break
-				}
-			}
+			allowed := options.allowsOrigin(origin)
 
 			if allowed {
 				ctx.Write.Header().Set("Access-Control-Allow-Origin", origin)
@@ -63,14 +66,8 @@ func Cors(options CorsOptions) middlewareFunc {
 
 			if ctx.Request.Method == http.MethodOptions {
 				if allowed {
-					ctx.Write.Header().Set(
-						"Access-Control-Allow-Methods",
-						strings.Join(options.AllowedMethods, ", "),
-					)
-					ctx.Write.Header().Set(
-						"Access-Control-Allow-Headers",
-						strings.Join(options.AllowedHeaders, ", "),
-					)
+					ctx.Write.Header().Set("Access-Control-Allow-Methods", strings.Join(options.AllowedMethods, ", "))
+					ctx.Write.Header().Set("Access-Control-Allow-Headers", strings.Join(options.AllowedHeaders, ", "))
 					ctx.Write.WriteHeader(http.StatusNoContent)
 				} else {
 					ctx.Write.WriteHeader(http.StatusForbidden)
@@ -93,7 +90,7 @@ const (
 	MB = 1024 * KB
 )
 
-func BodyLimit(max int64) middlewareFunc {
+func BodyLimit(max int64) MiddlewareFunc {
 	return func(next HandleFunc) HandleFunc {
 		return func(ctx *Context) {
 			ctx.Request.Body = http.MaxBytesReader(

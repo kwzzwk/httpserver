@@ -8,7 +8,7 @@ type Router struct {
 
 type Engine struct {
 	router     *Router
-	middleware []middlewareFunc
+	middleware []MiddlewareFunc
 }
 
 type Context struct {
@@ -18,7 +18,7 @@ type Context struct {
 
 type HandleFunc func(*Context)
 
-type middlewareFunc func(HandleFunc) HandleFunc
+type MiddlewareFunc func(HandleFunc) HandleFunc
 
 type CorsOptions struct {
 	AllowedOrigins   []string
