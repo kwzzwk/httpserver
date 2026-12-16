@@ -19,20 +19,26 @@ go get github.com/kwzzwk/httpserver
 package main
 
 import (
-    "log"
-    "net/http"
-
     "github.com/kwzzwk/httpserver"
 )
 
 func main() {
     app := httpserver.New()
 
+	app.Use(httpserver.Cors(httpserver.CorsOptions{
+		AllowedOrigins: []string{"http://localhost:3000"},
+		AllowedMethods: []string{"GET", "POST"},
+		AllowedHeaders: []string{"Content-Type"},
+	}))
+	app.Use(httpserver.Logger())
+	app.Use(httpserver.Recover())
+	app.Use(httpserver.BodyLimit(20 * httpserver.MB))
+    
     app.Get("/", func(ctx *httpserver.Context) {
-        ctx.String(http.StatusOK, "Hello, world!")
+        ctx.String(httpserver.StatusOK, "Hello, world!")
     })
 
-    log.Fatal(app.Run(":8080"))
+    app.Run(":8080")
 }
 ```
 See the [examples](https://github.com/kwzzwk/httpserver/tree/main/example) for more.
