@@ -41,7 +41,7 @@ func main() {
     app.Run(":8080")
 }
 ```
-See the [examples](https://github.com/kwzzwk/httpserver/tree/main/example) for more.
+See the [examples](https://github.com/kwzzwk/httpserver/tree/main/examples) for more.
 
 ## License
 
